@@ -258,9 +258,12 @@ export default class ForexScreen extends React.Component {
 
   getLogo = async (companyname) => {
     var myHeaders = new Headers();
+    // Clearbit Name to Domain API, authenticated with a base64 "key:" value from
+    // the environment (see .env.example). Clearbit retired this API for free
+    // accounts in 2025, so logos no longer load.
     myHeaders.append(
       'Authorization',
-      'Basic REMOVED_CLEARBIT_KEY'
+      `Basic ${process.env.REACT_APP_CLEARBIT_AUTH}`
     );
 
     var requestOptions = {
